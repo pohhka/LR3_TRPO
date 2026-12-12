@@ -1,0 +1,62 @@
+@model SphericalSegmentForm
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Площадь поверхности шарового сегмента</title>
+    <link rel="stylesheet" href="~/css/segment.css" asp-append-version="true" />
+</head>
+<body>
+    <main>
+        <header class="page-heading">
+            <h1>Площадь поверхности шарового сегмента</h1>
+            <p>Введите радиус шара и высоту сегмента в одинаковых единицах.</p>
+        </header>
+
+        <div class="workspace">
+            <section class="panel geometry" aria-labelledby="geometry-heading">
+                <h2 id="geometry-heading">Схема шарового сегмента</h2>
+                <img src="~/images/spherical-segment.png" asp-append-version="true"
+                     width="720" height="510" alt="Сферическая часть выделена цветом. R — радиус шара, h — высота от плоскости сечения до вершины." />
+                <div class="formula">
+                    <span>Формула площади</span>
+                    <strong><i>S</i> = 2π<i>Rh</i></strong>
+                </div>
+            </section>
+
+            <section class="panel calculation" aria-labelledby="calculation-heading">
+                <h2 id="calculation-heading">Расчёт площади</h2>
+                <form asp-action="Index" method="post">
+                    <div class="field">
+                        <label asp-for="Radius">Радиус шара <i>R</i></label>
+                        <input asp-for="Radius" type="text" inputmode="decimal" autocomplete="off"
+                               aria-describedby="radius-error" />
+                        <span asp-validation-for="Radius" id="radius-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Height">Высота сегмента <i>h</i></label>
+                        <input asp-for="Height" type="text" inputmode="decimal" autocomplete="off"
+                               aria-describedby="height-rule height-error" />
+                        <small id="height-rule">Допустимая высота — 0 &lt; h &lt; 2R.</small>
+                        <span asp-validation-for="Height" id="height-error"></span>
+                    </div>
+                    <button type="submit">Рассчитать площадь</button>
+                </form>
+
+                <div class="result">
+                    <span id="result-label">Площадь поверхности</span>
+                    <div class="result-value">
+                        <output id="area-result" for="Radius Height" aria-labelledby="result-label">@(Model.Result ?? "—")</output>
+                        @if (Model.Result is not null)
+                        {
+                            <span>кв. ед.</span>
+                        }
+                    </div>
+                    <div asp-validation-summary="ModelOnly"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

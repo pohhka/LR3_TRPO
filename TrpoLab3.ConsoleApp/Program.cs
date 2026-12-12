@@ -14,6 +14,8 @@ while (ReadPositiveNumber("Высота сегмента h: ", out double height
     {
         double area = SphericalSegment.SurfaceArea(radius, height);
         Console.WriteLine($"Площадь поверхности: {area.ToString("G10", CultureInfo.GetCultureInfo("ru-RU"))} кв. ед.");
+        Console.WriteLine("Нажмите Enter для завершения.");
+        Console.ReadLine();
         return 0;
     }
     catch (ArgumentOutOfRangeException error) when (error.ParamName == nameof(height))
